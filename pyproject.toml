@@ -20,7 +20,17 @@ requires = ["setuptools>=61.0", "Cython"]
 build-backend = "setuptools.build_meta"
 
 [tool.uv]
-cache-keys = [{ file = "setup.py" }, { file = "art_finder_C.pyx" }]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "setup.py" },
+    { file = "*.pyx" },
+]
+
+[tool.setuptools]
+py-modules = ["art_finder"]
+
+[project.scripts]
+art-finder = "art_finder:main"
 
 [tool.poe.tasks]
 typecheck = "ty check *.py*"
@@ -37,7 +47,6 @@ cmd = "ruff check"
 
 [tool.poe.tasks."ruff:fix"]
 cmd = "ruff check --fix"
-
 
 
 [tool.poe]
