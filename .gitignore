@@ -1,0 +1,7 @@
+.DS_Store
+dist/
+.ruff_cache/
+.pytest_cache/
+*.c*
+.direnv/
+*.egg-info
