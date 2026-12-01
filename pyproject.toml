@@ -2,6 +2,7 @@
 name = "art-finder"
 version = "0.1.0"
 requires-python = ">=3.14"
+license = "MIT"
 dependencies = [
     "httpx[brotli,http2,zstd]>=0.29.0",
 ]
@@ -37,7 +38,6 @@ typecheck = "ty check *.py*"
 lint = ["ruff:check", "typecheck"]
 check=["lint"]
 fix = ["ruff:format", "ruff:fix", "typecheck"]
-test = "pytest"
 
 [tool.poe.tasks."ruff:format"]
 cmd = "ruff format"

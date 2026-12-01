@@ -9,8 +9,13 @@ from typing import TYPE_CHECKING, Any
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
+from importlib.metadata import version
+
 import httpx
 from art_finder_C import fetch_albums  # ty: ignore[import-not-found]
+
+ART_FINDER= "art-finder"
+__version__ = version(ART_FINDER)
 
 
 @dataclass(frozen=True, slots=True)
@@ -22,12 +27,13 @@ class CliArgs:
 
 def parse_args(argv: list[str]) -> CliArgs:
     parser = argparse.ArgumentParser(
-        prog="covers",
+        prog=ART_FINDER,
         description="Search iTunes API for album metadata and high-res cover URLs.",
     )
     parser.add_argument("terms", nargs="+", help="Artist, album, or search query terms.")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Output JSON.")
     parser.add_argument("--limit", type=int, default=200, help="Max results (1-200).")
+    parser.add_argument("--version", action="version", version=__version__)
 
     parsed = parser.parse_args([arg for arg in argv if arg != "--"])
     query = " ".join(parsed.terms).strip()
